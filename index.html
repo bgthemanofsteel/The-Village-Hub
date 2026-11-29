@@ -321,6 +321,74 @@
         </div>
     </div>
 
+    <!-- PAGE: Podcasts -->
+    <div id="page-podcasts" class="page-view bg-ocean-50 min-h-screen pb-16" style="display: none;">
+        <div class="bg-white shadow-sm py-4 px-4 sticky top-0 z-10">
+            <div class="max-w-4xl mx-auto flex items-center">
+                <button onclick="goHome()" class="text-ocean-600 hover:text-ocean-900 font-medium flex items-center transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Back to Hub
+                </button>
+            </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 mt-12">
+            <div class="flex items-center mb-8">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm text-ocean-600 text-2xl mr-4 border border-ocean-100">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-ocean-900">Monthly Podcasts & Archive</h1>
+                    <p class="text-gray-600 mt-1">Catch up on our monthly focus videos and go-to parenting listens.</p>
+                </div>
+            </div>
+
+            <!-- 2026 Monthly Archive -->
+            <h2 class="text-xl font-bold text-ocean-900 mt-8 mb-4 border-b border-ocean-100 pb-2">2026 Monthly Focus Archive</h2>
+            <div class="space-y-4">
+                <!-- December 2026 -->
+                <a href="https://www.youtube.com/watch?v=h7jvjgAXVeU" target="_blank" class="block p-6 bg-white rounded-xl shadow-sm border border-ocean-100 hover:border-ocean-500 hover:shadow-md transition-all group">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-ocean-100 rounded-lg flex items-center justify-center text-ocean-600 text-xl mr-4 flex-shrink-0 group-hover:bg-ocean-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-semibold uppercase tracking-wide text-ocean-600 bg-ocean-50 px-2.5 py-0.5 rounded-full mb-1">December 2026</span>
+                            <h3 class="font-bold text-lg text-ocean-900 group-hover:text-ocean-600">Intentional Parenting – Episode 3 | Doug Fields</h3>
+                            <p class="text-gray-500 text-sm mt-1">Continuing our series on moving away from "quick-fix" parenting and building long-term, intentional habits at home.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- October 2026 -->
+                <a href="https://www.youtube.com/watch?v=M-ArptdB9WI&t=13s" target="_blank" class="block p-6 bg-white rounded-xl shadow-sm border border-ocean-100 hover:border-ocean-500 hover:shadow-md transition-all group">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-ocean-100 rounded-lg flex items-center justify-center text-ocean-600 text-xl mr-4 flex-shrink-0 group-hover:bg-ocean-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-semibold uppercase tracking-wide text-ocean-600 bg-ocean-50 px-2.5 py-0.5 rounded-full mb-1">October 2026</span>
+                            <h3 class="font-bold text-lg text-ocean-900 group-hover:text-ocean-600">Intentional Parenting – Episode 2 | Doug Fields</h3>
+                            <p class="text-gray-500 text-sm mt-1">Practical strategies for staying connected and intentional in the middle of everyday family life.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- September 2026 -->
+                <a href="https://www.youtube.com/watch?v=WcSAPsgidQo" target="_blank" class="block p-6 bg-white rounded-xl shadow-sm border border-ocean-100 hover:border-ocean-500 hover:shadow-md transition-all group">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-ocean-100 rounded-lg flex items-center justify-center text-ocean-600 text-xl mr-4 flex-shrink-0 group-hover:bg-ocean-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-semibold uppercase tracking-wide text-ocean-600 bg-ocean-50 px-2.5 py-0.5 rounded-full mb-1">September 2026</span>
+                            <h3 class="font-bold text-lg text-ocean-900 group-hover:text-ocean-600">Intentional Parenting – Episode 1 | Doug Fields</h3>
+                            <p class="text-gray-500 text-sm mt-1">Kicking off the Intentional Parenting series: why long-term vision matters more than quick fixes.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- PAGE: Book Club -->
     <div id="page-books" class="page-view bg-ocean-50 min-h-screen pb-16" style="display: none;">
         <div class="bg-white shadow-sm py-4 px-4 sticky top-0 z-10">
@@ -596,6 +664,9 @@
     <!-- NAVIGATION SCRIPT -->
     <script>
         function showPage(pageId) {
+            const targetPage = document.getElementById(pageId);
+            if (!targetPage) return;
+
             // Hide all views
             const views = document.querySelectorAll('.page-view');
             views.forEach(view => {
@@ -603,7 +674,7 @@
             });
             
             // Show the target page
-            document.getElementById(pageId).style.display = 'block';
+            targetPage.style.display = 'block';
             
             // Scroll safely to the top
             window.scrollTo(0, 0);
